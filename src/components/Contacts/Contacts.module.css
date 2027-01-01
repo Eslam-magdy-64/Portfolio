@@ -1,0 +1,38 @@
+.page { max-width: 1060px; padding-top: clamp(36px, 6vh, 70px); padding-bottom: 20px; }
+.eyebrow { margin: 0 0 22px; color: #d7ff45; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.page h1 { margin: 0; font-size: clamp(49px, 8vw, 100px); line-height: .92; letter-spacing: -.075em; }
+.page h1 em { color: #4d68ff; font-style: normal; }
+.copy { margin: 22px 0 26px; color: #b5b7c2; font-size: 16px; }
+.contactGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(244,243,238,.2); }
+.contactGrid a { position: relative; display: grid; min-height: 82px; align-content: center; gap: 7px; padding: 12px 32px 12px 0; border-bottom: 1px solid rgba(244,243,238,.2); color: #f4f3ee; text-decoration: none; transition: color 180ms ease; }
+.contactGrid a:nth-child(odd) { margin-inline-end: 24px; }
+.contactGrid a span { color: #858999; font-size: 9px; letter-spacing: .12em; }
+.contactGrid a strong { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.contactGrid a b { position: absolute; top: 50%; inset-inline-end: 4px; color: #d7ff45; transform: translateY(-50%); }
+.contactGrid a:hover strong { color: #d7ff45; }
+.formBlock { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; margin-top: 34px; padding: 26px; border: 1px solid rgba(244,243,238,.16); background: rgba(255,255,255,.025); }
+.formEyebrow { margin: 0 0 10px; color: #d7ff45; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.formHeading h2 { max-width: 300px; margin: 0; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form label { display: grid; gap: 7px; color: #a8aab7; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.form input, .form textarea { width: 100%; border: 1px solid rgba(244,243,238,.17); border-radius: 0; padding: 12px; background: #141827; color: #f4f3ee; font: inherit; font-size: 12px; letter-spacing: 0; outline: none; transition: border-color 160ms ease; }
+.form input { min-height: 42px; }
+.form textarea { min-height: 112px; resize: vertical; }
+.form input:focus, .form textarea:focus { border-color: #4d68ff; }
+.form input::placeholder, .form textarea::placeholder { color: #777b8d; }
+.messageField { grid-column: 1 / -1; }
+.form button { display: inline-flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 24px; justify-self: start; padding: 0 15px; border: 0; background: #d7ff45; color: #10131f; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .07em; cursor: pointer; transition: transform 160ms ease; }
+.form button:hover { transform: translateY(-2px); }
+.whatsapp { display: inline-flex; margin-top: 18px; padding: 13px 16px; background: #d7ff45; color: #10131f; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; transition: transform 180ms ease; }
+.whatsapp:hover { transform: translateY(-3px); color: #10131f; }
+:global([dir='rtl']) .page h1 { letter-spacing: -.04em; }
+:global([dir='rtl']) .eyebrow, :global([dir='rtl']) .contactGrid a span, :global([dir='rtl']) .whatsapp, :global([dir='rtl']) .form label, :global([dir='rtl']) .formEyebrow, :global([dir='rtl']) .form button { letter-spacing: 0; }
+:global([dir='rtl']) .form input, :global([dir='rtl']) .form textarea { text-align: right; }
+@media (max-width: 700px) { .formBlock { grid-template-columns: 1fr; gap: 20px; padding: 20px; } }
+@media (max-width: 560px) { .contactGrid { grid-template-columns: 1fr; } .contactGrid a:nth-child(odd) { margin-inline-end: 0; } .form { grid-template-columns: 1fr; } .messageField { grid-column: auto; } }
+.form button:disabled { cursor: wait; opacity: .7; transform: none; }
+.formStatus { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-inline-start: 3px solid; font-size: 12px; line-height: 1.5; animation: statusIn 280ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes statusIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.success { border-color: #d7ff45; background: rgba(215,255,69,.08); color: #d7ff45; }
+.error { border-color: #ff6175; background: rgba(255,97,117,.08); color: #ff9aa7; }
+@media (prefers-reduced-motion: reduce) { .contactGrid a, .form input, .form textarea, .form button, .whatsapp, .formStatus { transition: none; animation: none; } }
