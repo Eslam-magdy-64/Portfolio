@@ -17,7 +17,7 @@ function Skills() {
       <p className={styles.eyebrow}>{isArabic ? '03 / المهارات' : '03 / SKILLS'}</p>
       <div className={styles.heading}><h1>{isArabic ? <>أدوات<br /><em>أستخدمها.</em></> : <>Tools I<br /><em>work with.</em></>}</h1><p>{isArabic ? 'تقنيات أستخدمها لبناء واجهات ويب عملية ومتجاوبة.' : 'The technologies I use to build practical, responsive web interfaces.'}</p></div>
       <div className={styles.grid}>
-        {skills.map((skill, index) => <Reveal as="article" className={styles.skill} delay={index * 70} key={skill.name}><span className={styles.number}>0{index + 1}</span><img src={`/portfolio/${skill.image}`} alt="" /><div><h2>{skill.name}</h2><p>{isArabic ? skill.ar : skill.en}</p></div><span className={styles.arrow}>↗</span></Reveal>)}
+        {skills.map((skill, index) => <Reveal as="article" className={styles.skill} delay={index * 70} key={skill.name}><span className={styles.number}>0{index + 1}</span><img src={`${import.meta.env.BASE_URL}portfolio/${skill.image}`} alt="" /><div><h2>{skill.name}</h2><p>{isArabic ? skill.ar : skill.en}</p></div><span className={styles.arrow}>↗</span></Reveal>)}
         <Reveal as="article" className={`${styles.skill} ${styles.git}`} delay={skills.length * 70}><span className={styles.number}>06</span><i className={`${styles.gitIcon} fa-brands fa-github`} aria-hidden="true" /><div><h2>Git & GitHub</h2><p>{isArabic ? 'إدارة الإصدارات وتنظيم الكود' : 'Version control and code management'}</p></div><span className={styles.arrow}>↗</span></Reveal>
       </div>
     </section>

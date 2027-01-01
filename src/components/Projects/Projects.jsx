@@ -31,10 +31,10 @@ function Projects() {
         {projects.map((project, index) => <Reveal as="article" className={styles.card} delay={index * 90} key={project.number}>
           <div className={styles.preview}>
             {project.screens ? <div className={styles.screenGallery}>
-              <img className={styles.screenMain} src={`/portfolio/${project.screens[0].image}`} alt={isArabic ? project.screens[0].ar : project.screens[0].en} loading="lazy" />
-              <img className={`${styles.screenDetail} ${styles.screenTop}`} src={`/portfolio/${project.screens[1].image}`} alt={isArabic ? project.screens[1].ar : project.screens[1].en} loading="lazy" />
-              <img className={`${styles.screenDetail} ${styles.screenBottom}`} src={`/portfolio/${project.screens[2].image}`} alt={isArabic ? project.screens[2].ar : project.screens[2].en} loading="lazy" />
-            </div> : <img src={`/portfolio/${project.image}`} alt={`${project.name} preview`} loading="lazy" />}
+              <img className={styles.screenMain} src={`${import.meta.env.BASE_URL}portfolio/${project.screens[0].image}`} alt={isArabic ? project.screens[0].ar : project.screens[0].en} loading="lazy" />
+              <img className={`${styles.screenDetail} ${styles.screenTop}`} src={`${import.meta.env.BASE_URL}portfolio/${project.screens[1].image}`} alt={isArabic ? project.screens[1].ar : project.screens[1].en} loading="lazy" />
+              <img className={`${styles.screenDetail} ${styles.screenBottom}`} src={`${import.meta.env.BASE_URL}portfolio/${project.screens[2].image}`} alt={isArabic ? project.screens[2].ar : project.screens[2].en} loading="lazy" />
+            </div> : <img src={`${import.meta.env.BASE_URL}portfolio/${project.image}`} alt={`${project.name} preview`} loading="lazy" />}
             <span className={styles.projectNumber}>{project.number}</span>
             {project.href && <a className={styles.open} href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${isArabic ? 'فتح' : 'Open'} ${project.name}`}>↗</a>}
           </div>

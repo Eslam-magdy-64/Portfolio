@@ -12,12 +12,12 @@ function Home() {
         <div className={styles.actions}>
           <Link className={styles.primary} to="/projects">{isArabic ? 'المشاريع' : 'PROJECTS'} <span>↗</span></Link>
           <Link className={styles.secondary} to="/contacts">{isArabic ? 'تواصل' : 'CONTACT'} <span>↗</span></Link>
-          <a className={styles.resume} href="/portfolio/Eslam-Magdy-CV.pdf" download>{isArabic ? 'تحميل السيرة الذاتية ↓' : 'DOWNLOAD CV ↓'}</a>
+          <a className={styles.resume} href={`${import.meta.env.BASE_URL}portfolio/Eslam-Magdy-CV.pdf`} download>{isArabic ? 'تحميل السيرة الذاتية ↓' : 'DOWNLOAD CV ↓'}</a>
         </div>
       </div>
       <div className={styles.visual}>
         <span className={styles.visualIndex}>01 — 05</span>
-        <div className={styles.photoFrame}><img src="/portfolio/portrait.jpg" alt={isArabic ? 'صورة إسلام مجدي' : 'Eslam Magdy'} /></div>
+        <div className={styles.photoFrame}><img src={`${import.meta.env.BASE_URL}portfolio/portrait.jpg`} alt={isArabic ? 'صورة إسلام مجدي' : 'Eslam Magdy'} /></div>
         <span className={styles.sideNote}>{isArabic ? 'أحوّل الأفكار إلى واجهات رقمية' : 'TURNING IDEAS INTO DIGITAL INTERFACES'}</span>
         <span className={styles.orbit} aria-hidden="true" />
       </div>
